@@ -1,4 +1,14 @@
+<?xml version="1.0"?>
 <robot name="diff_drive" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!--Define constants that are loaded from yaml file-->
+  <!--Define other constants, not loaded in from the yaml file-->
+  <!--Define variable parameters based on constants loaded in from the yaml file-->
+  <xacro:property name="base_length" value="2.0"/>
+  <xacro:property name="base_width" value="1.0"/>
+  <xacro:property name="base_height" value="0.5"/>
+  <xacro:property name="wheel_radius" value="0.45"/>
+  <xacro:property name="wheel_thickness" value="0.2"/>
+  <xacro:property name="caster_radius" value="${(wheel_radius - base_height/2)/2}"/>
   <link name="base_link">
     <inertial>
         <mass value="1.14"/>
@@ -7,7 +17,7 @@
     <visual>
       <origin xyz="0.0 0.0 0.0"/>
       <geometry>
-        <box size="2.0 1.0 0.5"/>
+        <box size="${base_length} ${base_width} ${base_height}"/>
       </geometry>
       <material name="red">
         <color rgba="1 0 0 1"/>
@@ -15,7 +25,7 @@
     </visual>
     <collision>
       <geometry>
-        <box size="2.0 1.0 0.5"/>
+        <box size="${base_length} ${base_width} ${base_height}"/>
       </geometry>
     </collision>
   </link>
@@ -28,7 +38,7 @@
     
     <visual>
         <geometry>
-           <cylinder radius="0.45" length="0.2"/>
+           <cylinder radius="${wheel_radius}" length="${wheel_thickness}"/>
         </geometry>
         <material name="green">
             <color rgba="0.0 1.0 0.0 1.0"/>
@@ -36,7 +46,7 @@
     </visual>
     <collision>
         <geometry>
-            <cylinder radius="0.45" length="0.2"/>
+            <cylinder radius="${wheel_radius}" length="${wheel_thickness}"/>
         </geometry>
     </collision>
   </link>
@@ -49,7 +59,7 @@
     
     <visual>
         <geometry>
-            <cylinder radius="0.45" length="0.2"/>
+            <cylinder radius="${wheel_radius}" length="${wheel_thickness}"/>
         </geometry>
         <material name="green">
             <color rgba="1.0 1.0 0.0 1.0"/>
@@ -57,7 +67,7 @@
     </visual>
     <collision>
         <geometry>
-            <cylinder radius="0.45" length="0.2"/>
+            <cylinder radius="${wheel_radius}" length="${wheel_thickness}"/>
         </geometry>
     </collision>
   </link>
@@ -70,7 +80,7 @@
     
     <visual>
         <geometry>
-            <sphere radius="0.1"/>
+            <sphere radius="${caster_radius}"/>
         </geometry>
         <material name="purple">
             <color rgba="1.0 0.5 1.0 1.0"/>
@@ -78,7 +88,7 @@
     </visual>
     <collision>
         <geometry>
-            <sphere radius="0.1"/>
+            <sphere radius="${caster_radius}"/>
         </geometry>
     </collision>
   </link>
@@ -91,7 +101,7 @@
     
     <visual>
         <geometry>
-            <sphere radius="0.1"/>
+            <sphere radius="${caster_radius}"/>
         </geometry>
         <material name="purple">
             <color rgba="1.0 0.5 1.0 1.0"/>
@@ -99,33 +109,33 @@
     </visual>
     <collision>
         <geometry>
-            <sphere radius="0.1"/>
+            <sphere radius="${caster_radius}"/>
         </geometry>
     </collision>
   </link>
 
   <joint name="base_link_left_wheel" type="continuous">
-    <origin xyz="1.0 0.6 0.0" rpy="-1.57 0.0 0.0"/>
+    <origin xyz="${base_length/2} ${base_width/2 + wheel_thickness/2} 0.0" rpy="-1.57 0.0 0.0"/>
     <parent link="base_link"/>
     <child link="left_wheel"/>
     <axis xyz="0.0 0.0 1.0"/>
   </joint>
 
   <joint name="base_link_right_wheel" type="continuous">
-    <origin xyz="1.0 -0.6 0.0" rpy="-1.57 0.0 0.0"/>
+    <origin xyz="${base_length/2} ${-base_width/2 - wheel_thickness/2} 0.0" rpy="-1.57 0.0 0.0"/>
     <parent link="base_link"/>
     <child link="right_wheel"/>
     <axis xyz="0.0 0.0 1.0"/>
   </joint>
 
  <joint name="base_link_top_caster" type="fixed">
-    <origin xyz=" -0.8 0 0.35" rpy="0 0.0 0.0"/>
+    <origin xyz="${-0.8*base_length/2} 0 ${base_height/2 + caster_radius}" rpy="0 0.0 0.0"/>
     <parent link="base_link"/>
     <child link="top_caster"/>
   </joint>
 
  <joint name="base_link_bottom_caster" type="fixed">
-    <origin xyz=" -0.8 0 -0.35" rpy="0 0.0 0.0"/>
+    <origin xyz="${-0.8*base_length/2} 0 ${-base_height/2 - caster_radius}" rpy="0 0.0 0.0"/>
     <parent link="base_link"/>
     <child link="bottom_caster"/>
   </joint>
