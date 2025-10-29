@@ -1,0 +1,132 @@
+<robot name="diff_drive" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <link name="base_link">
+    <inertial>
+        <mass value="1.14"/>
+        <inertia ixx="0.095" ixy="0.0" ixz="0.0" iyy="0.381" iyz="0.0" izz="0.476"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="2.0 1.0 0.5"/>
+      </geometry>
+      <material name="red">
+        <color rgba="1 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="2.0 1.0 0.5"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="left_wheel">
+    <inertial>
+        <mass value="1"/>
+        <inertia ixx="0.043" ixy="0.0" ixz="0.0" iyy="0.0433" iyz="0.0" izz="0.08"/>
+    </inertial>
+    
+    <visual>
+        <geometry>
+           <cylinder radius="0.45" length="0.2"/>
+        </geometry>
+        <material name="green">
+            <color rgba="0.0 1.0 0.0 1.0"/>
+        </material>
+    </visual>
+    <collision>
+        <geometry>
+            <cylinder radius="0.45" length="0.2"/>
+        </geometry>
+    </collision>
+  </link>
+
+  <link name="right_wheel">
+    <inertial>
+        <mass value="1.0"/>
+        <inertia ixx="0.043" ixy="0.0" ixz="0.0" iyy="0.0433" iyz="0.0" izz="0.08"/>
+    </inertial>
+    
+    <visual>
+        <geometry>
+            <cylinder radius="0.45" length="0.2"/>
+        </geometry>
+        <material name="green">
+            <color rgba="1.0 1.0 0.0 1.0"/>
+        </material>
+    </visual>
+    <collision>
+        <geometry>
+            <cylinder radius="0.45" length="0.2"/>
+        </geometry>
+    </collision>
+  </link>
+
+  <link name="bottom_caster">
+    <inertial>
+        <mass value="1.0"/>
+        <inertia ixx="0.016" ixy="0.0" ixz="0.0" iyy="0.016" iyz="0.0" izz="0.016"/>
+    </inertial>
+    
+    <visual>
+        <geometry>
+            <sphere radius="0.1"/>
+        </geometry>
+        <material name="purple">
+            <color rgba="1.0 0.5 1.0 1.0"/>
+        </material>
+    </visual>
+    <collision>
+        <geometry>
+            <sphere radius="0.1"/>
+        </geometry>
+    </collision>
+  </link>
+
+  <link name="top_caster">
+    <inertial>
+        <mass value="1.0"/>
+        <inertia ixx="0.016" ixy="0.0" ixz="0.0" iyy="0.016" iyz="0.0" izz="0.016"/>
+    </inertial>
+    
+    <visual>
+        <geometry>
+            <sphere radius="0.1"/>
+        </geometry>
+        <material name="purple">
+            <color rgba="1.0 0.5 1.0 1.0"/>
+        </material>
+    </visual>
+    <collision>
+        <geometry>
+            <sphere radius="0.1"/>
+        </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_link_left_wheel" type="continuous">
+    <origin xyz="1.0 0.6 0.0" rpy="-1.57 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <axis xyz="0.0 0.0 1.0"/>
+  </joint>
+
+  <joint name="base_link_right_wheel" type="continuous">
+    <origin xyz="1.0 -0.6 0.0" rpy="-1.57 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <axis xyz="0.0 0.0 1.0"/>
+  </joint>
+
+ <joint name="base_link_top_caster" type="fixed">
+    <origin xyz=" -0.8 0 0.35" rpy="0 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="top_caster"/>
+  </joint>
+
+ <joint name="base_link_bottom_caster" type="fixed">
+    <origin xyz=" -0.8 0 -0.35" rpy="0 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="bottom_caster"/>
+  </joint>
+</robot>
