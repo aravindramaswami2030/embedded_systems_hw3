@@ -1,17 +1,21 @@
 <?xml version="1.0"?>
 <robot name="diff_drive" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!--load in gazebo params if gazebo arg is true-->
+  <xacro:arg name="gazebo" default="True"/>
+  <xacro:if value="$(arg gazebo)">
+    <xacro:include filename="$(find diff_drive)/urdf/ddrive.gazebo.xacro"/>
+  </xacro:if>
   <!--Define constants that are loaded from yaml file-->
-  <!--Define other constants, not loaded in from the yaml file-->
-  <!--Define variable parameters based on constants loaded in from the yaml file-->
   <xacro:property name="base_length" value="2.0"/>
   <xacro:property name="base_width" value="1.0"/>
   <xacro:property name="base_height" value="0.5"/>
   <xacro:property name="wheel_radius" value="0.45"/>
   <xacro:property name="wheel_thickness" value="0.2"/>
+  <!--Define variable parameters based on constants loaded in from the yaml file-->
   <xacro:property name="caster_radius" value="${(wheel_radius - base_height/2)/2}"/>
   <link name="base_link">
     <inertial>
-        <mass value="1.14"/>
+        <mass value="1.5"/>
         <inertia ixx="0.095" ixy="0.0" ixz="0.0" iyy="0.381" iyz="0.0" izz="0.476"/>
     </inertial>
     <visual>
@@ -33,7 +37,7 @@
   <link name="left_wheel">
     <inertial>
         <mass value="1"/>
-        <inertia ixx="0.043" ixy="0.0" ixz="0.0" iyy="0.0433" iyz="0.0" izz="0.08"/>
+        <inertia ixx="1.043" ixy="0.0" ixz="0.0" iyy="1.0433" iyz="0.0" izz="1.08"/>
     </inertial>
     
     <visual>
@@ -54,7 +58,7 @@
   <link name="right_wheel">
     <inertial>
         <mass value="1.0"/>
-        <inertia ixx="0.043" ixy="0.0" ixz="0.0" iyy="0.0433" iyz="0.0" izz="0.08"/>
+        <inertia ixx="1.043" ixy="0.0" ixz="0.0" iyy="1.0433" iyz="0.0" izz="1.08"/>
     </inertial>
     
     <visual>
@@ -114,6 +118,8 @@
     </collision>
   </link>
 
+  <link name="ground"/>
+
   <joint name="base_link_left_wheel" type="continuous">
     <origin xyz="${base_length/2} ${base_width/2 + wheel_thickness/2} 0.0" rpy="-1.57 0.0 0.0"/>
     <parent link="base_link"/>
@@ -138,5 +144,11 @@
     <origin xyz="${-0.8*base_length/2} 0 ${-base_height/2 - caster_radius}" rpy="0 0.0 0.0"/>
     <parent link="base_link"/>
     <child link="bottom_caster"/>
+  </joint>
+
+  <joint name="base_link_to_ground" type="fixed">
+    <origin xyz="0.0 0.0 ${-wheel_radius}" rpy="0.0 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="ground"/>
   </joint>
 </robot>

@@ -1,0 +1,56 @@
+"""Flip node code."""
+from geometry_msgs.msg import Twist, Vector3
+
+from nav_msgs.msg import Odometry
+
+import rclpy
+from rclpy.node import Node
+
+import tf2_ros
+
+
+class Flip(Node):
+    """Classs defintion."""
+
+    def __init__(self):
+        """Initialize Flip node."""
+        super().__init__('flip')
+        self.create_timer(0.01, self.timer_cb)
+        self.tf_broadcaster = tf2_ros.TransformBroadcaster(self)
+        self.sub = self.create_subscription(Odometry, 'odom',
+                                            self.odom_cb, 10)
+        self.vel_pub = self.create_publisher(Twist, 'cmd_vel', 10)
+        self.robot_pos = 0
+        self.flipped_once = False
+
+    def timer_cb(self):
+        """Timer Callback."""
+        if self.robot_pos >= 6:
+            u = Twist(linear=Vector3(x=-2.5, y=0.0, z=0.0),
+                      angular=Vector3(x=0.0, y=0.0, z=0.0))
+            self.vel_pub.publish(u)
+            self.flipped_once = True
+        elif self.robot_pos <= -8:
+            u = Twist(linear=Vector3(x=2.5, y=0.0, z=0.0),
+                      angular=Vector3(x=0.0, y=0.0, z=0.0))
+            self.vel_pub.publish(u)
+        elif not self.flipped_once:
+            u = Twist(linear=Vector3(x=2.5, y=0.0, z=0.0),
+                      angular=Vector3(x=0.0, y=0.0, z=0.0))
+            self.vel_pub.publish(u)
+
+    def odom_cb(self, msg):
+        """Process odom message and update robot position."""
+        self.robot_pos = msg.pose.pose.position.x
+
+
+def main():
+    """Start Flip node."""
+    rclpy.init()
+    node = Flip()
+    rclpy.spin(node)
+    rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
