@@ -1,5 +1,5 @@
 """Flip node code."""
-from geometry_msgs.msg import Twist, Vector3
+from geometry_msgs.msg import TransformStamped, Twist, Vector3
 
 from nav_msgs.msg import Odometry
 
@@ -42,6 +42,18 @@ class Flip(Node):
     def odom_cb(self, msg):
         """Process odom message and update robot position."""
         self.robot_pos = msg.pose.pose.position.x
+
+        # Broadcast TF
+        t = TransformStamped()
+        t.header.stamp = msg.header.stamp
+        t.header.frame_id = 'odom'
+        t.child_frame_id = 'base_link'
+        t.transform.translation.x = msg.pose.pose.position.x
+        t.transform.translation.y = msg.pose.pose.position.y
+        t.transform.translation.z = msg.pose.pose.position.z
+        t.transform.rotation = msg.pose.pose.orientation
+
+        self.tf_broadcaster.sendTransform(t)
 
 
 def main():

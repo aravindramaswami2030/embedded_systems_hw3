@@ -9,8 +9,6 @@
   <!-- The joint state publisher will be launched with a gui or not depending on the view_only argument, read the urdf from /robot_description
        and publish the joint values on /joint_states -->
   <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui" if="$(eval '\'$(var view_only)\'==\'True\'')"/>
-  <node pkg="joint_state_publisher" exec="joint_state_publisher" if="$(eval '\'$(var view_only)\'==\'False\'')"/>
-
   <!-- rviz will enable us to see the robot -->
   <node pkg="rviz2" exec="rviz2" args="-d $(find-pkg-share diff_drive)/$(var rviz_config)"/>
 
