@@ -1,7 +1,7 @@
 <launch>
   <arg name="view_only" default="True" description="Controls whether joint_state_publisher (False) or joint_state_publisher_gui (True) is launched"/>
   <arg name="gazebo" default="True" description="Controls whether gazebo tags are also loaded in"/>
-  <arg name="rviz_config" default="config/ddrive_rviz.rviz" description="config file that is passed to rviz2"/>
+  <arg name="rviz_config" default="ddrive_rviz.rviz" description="config file that is passed to rviz2"/>
   <!--The robot state publisher will be launched and the xacro file will be passed to it.-->
   <node pkg="robot_state_publisher" exec="robot_state_publisher">
     <param name="robot_description" value="$(command '$(exec-in-pkg xacro xacro) $(find-pkg-share diff_drive)/urdf/ddrive.urdf.xacro gazebo:=$(var gazebo)')"/>
@@ -10,6 +10,6 @@
        and publish the joint values on /joint_states -->
   <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui" if="$(eval '\'$(var view_only)\'==\'True\'')"/>
   <!-- rviz will enable us to see the robot -->
-  <node pkg="rviz2" exec="rviz2" args="-d $(find-pkg-share diff_drive)/$(var rviz_config)"/>
+  <node pkg="rviz2" exec="rviz2" args="-d $(find-pkg-share diff_drive)/config/$(var rviz_config)"/>
 
 </launch>

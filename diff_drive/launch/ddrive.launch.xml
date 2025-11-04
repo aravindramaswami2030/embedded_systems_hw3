@@ -1,6 +1,6 @@
 <launch>
   <arg name="use_gui" default="True" description="Run the gazebo gui" />
-  <arg name="rviz_config" default="$(find-pkg-share diff_drive)/config/ddrive_rviz.rviz" description="path to rviz config file"/>
+  <arg name="rviz_config" default="ddrive_rviz.rviz" description="path to rviz config file"/>
 
   <gz_server
       world_sdf_string="ddrive_world"

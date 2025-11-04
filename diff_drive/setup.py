@@ -23,7 +23,7 @@ package_name = 'diff_drive'
 
 setup(
     name=package_name,
-    version='0.0.0',
+    version='1.0.0',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages',
@@ -41,7 +41,7 @@ setup(
     zip_safe=True,
     maintainer='Aravind Ramaswami',
     maintainer_email='aravindramaswami2030@u.northwestern.edu',
-    description='TODO: Package description',
+    description='Differential Drive robot',
     license='MIT',
     tests_require=['pytest'],
     entry_points={

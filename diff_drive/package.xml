@@ -2,8 +2,8 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>diff_drive</name>
-  <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <version>1.0.0</version>
+  <description>Differential Drive robot</description>
   <maintainer email="aravindramaswami2030@u.northwestern.edu">Aravind Ramaswami</maintainer>
   <license>MIT</license>
 
@@ -15,7 +15,11 @@
 
   <exec_depend>ros2launch</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
-
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>tf2ros</exec_depend>
+  
   <export>
     <build_type>ament_python</build_type>
   </export>

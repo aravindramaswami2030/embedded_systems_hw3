@@ -5,12 +5,13 @@
   <xacro:if value="$(arg gazebo)">
     <xacro:include filename="$(find diff_drive)/urdf/ddrive.gazebo.xacro"/>
   </xacro:if>
-  <!--Define constants that are loaded from yaml file-->
-  <xacro:property name="base_length" value="2.0"/>
-  <xacro:property name="base_width" value="1.0"/>
-  <xacro:property name="base_height" value="0.5"/>
-  <xacro:property name="wheel_radius" value="0.45"/>
-  <xacro:property name="wheel_thickness" value="0.2"/>
+  <!--Load constants from the yaml file-->
+  <xacro:property name="robot_params" value="${xacro.load_yaml('$(find diff_drive)/config/physicals.yaml')}"/>
+  <xacro:property name="wheel_radius" value="${robot_params['wheel_radius']}"/>
+  <xacro:property name="wheel_thickness" value="${robot_params['wheel_thickness']}"/>
+  <xacro:property name="base_length" value="${robot_params['base_length']}"/>
+  <xacro:property name="base_width" value="${robot_params['base_width']}"/>
+  <xacro:property name="base_height" value="${robot_params['base_height']}"/>
   <!--Define variable parameters based on constants loaded in from the yaml file-->
   <xacro:property name="caster_radius" value="${(wheel_radius - base_height/2)/2}"/>
   <link name="base_link">
