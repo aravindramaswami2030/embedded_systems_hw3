@@ -8,6 +8,6 @@ can be added if neccessary.
 
 ## Quickstart
 1. Use `ros2 launch diff_drive ddrive.launch.xml` to start rviz, gazebo, and the code to flip the robot.
-3. Here is a video of the robot driving and flipping over several times
+2. Here is a video of the robot driving and flipping over several times
    
-   
+[Flip.webm](https://github.com/user-attachments/assets/afc53148-47a1-4e39-a9b3-6d110defbeaf)
