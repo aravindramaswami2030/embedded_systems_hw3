@@ -10,7 +10,18 @@ import tf2_ros
 
 
 class Flip(Node):
-    """Classs defintion."""
+    """
+    Flip Node.
+
+    PUBLISHES
+    ---------
+    cmd_vel (geometry_msgs/msg/Twsit) - control inputs to the turtle
+
+    SUBSCRIBES
+    ----------
+    odom (nav_msgs/msg/Odometry) - odometery information of the robot which
+    consists of the distance from its starting point and the angle of the wheel
+    """
 
     def __init__(self):
         """Initialize Flip node."""
@@ -24,7 +35,12 @@ class Flip(Node):
         self.flipped_once = False
 
     def timer_cb(self):
-        """Timer Callback."""
+        """
+        Publishm state of the robot at 100hz.
+
+        This callback publishes velcoity commands
+        to the turtle based on its odometry.
+        """
         if self.robot_pos >= 6:
             u = Twist(linear=Vector3(x=-2.5, y=0.0, z=0.0),
                       angular=Vector3(x=0.0, y=0.0, z=0.0))
@@ -40,7 +56,18 @@ class Flip(Node):
             self.vel_pub.publish(u)
 
     def odom_cb(self, msg):
-        """Process odom message and update robot position."""
+        """
+        Update odometry of the robot.
+
+        Updates the odometry of the robot
+        and publishes updated transform.
+
+        Parameters
+        ----------
+        msg : nav_msgs/msg/Odometry
+            Current robot odometry.
+
+        """
         self.robot_pos = msg.pose.pose.position.x
 
         # Broadcast TF
@@ -57,7 +84,7 @@ class Flip(Node):
 
 
 def main():
-    """Start Flip node."""
+    """Entry point for Flip node."""
     rclpy.init()
     node = Flip()
     rclpy.spin(node)

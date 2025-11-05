@@ -5,7 +5,8 @@ from setuptools import find_packages, setup
 
 
 def recursive_files(prefix, path):
-    """Recurse over path returning a list of tuples suitable for use with \
+    """
+    Recurse over path returning a list of tuples suitable for use with \
     setuptools data_files.
 
     :param prefix: prefix path to prepend to the path
@@ -29,7 +30,7 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        ('share/' + package_name + '/hook', 
+        ('share/' + package_name + '/hook',
          ['env-hooks/diff_drive_gazebo.dsv']),
         *recursive_files('share/' + package_name, 'models'),
         *recursive_files('share/' + package_name, 'worlds'),
